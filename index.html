@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exequiel Olea | Página Personal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --negro: #0a0a0a;
+      --blanco: #f5f5f0;
+      --acento: #00c9a7;
+      --gris: #1a1a1a;
+      --gris2: #2c2c2c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--negro);
+      color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #ffffff10;
+    }
+
+    nav .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
+      color: var(--acento);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--blanco);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    nav ul li a:hover { opacity: 1; color: var(--acento); }
+
+    /* ── HERO ── */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 3rem 3rem;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #00c9a730 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    .hero-foto {
+      flex-shrink: 0;
+      width: 280px; height: 340px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid var(--acento);
+      box-shadow: 0 0 60px #00c9a740;
+    }
+
+    .hero-foto img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+    }
+
+    .hero-texto h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+    }
+
+    .hero-texto h1 span { color: var(--acento); }
+
+    .hero-texto p {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      opacity: 0.65;
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .hero-texto a {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 2.2rem;
+      border: 1.5px solid var(--acento);
+      color: var(--acento);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .hero-texto a:hover { background: var(--acento); color: var(--negro); }
+
+    /* ── SECCIONES GENÉRICAS ── */
+    section {
+      padding: 6rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      color: var(--acento);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 2.5rem;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid #ffffff15;
+      margin: 0 3rem;
+    }
+
+    /* ── SOBRE MÍ ── */
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .sobre-card {
+      background: var(--gris);
+      border: 1px solid #ffffff0f;
+      border-radius: 4px;
+      padding: 2rem;
+    }
+
+    .sobre-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--acento);
+      margin-bottom: 1rem;
+    }
+
+    .sobre-card p, .sobre-card ul {
+      font-size: 0.95rem;
+      opacity: 0.75;
+      line-height: 1.8;
+    }
+
+    .sobre-card ul { padding-left: 1.2rem; }
+
+    /* ── ESTUDIOS ── */
+    #estudios { background: var(--gris); border-radius: 8px; max-width: 100%; padding: 6rem; }
+
+    .estudios-inner { max-width: 1100px; margin: 0 auto; }
+
+    .estudios-info {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .estudios-dato {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .estudios-dato .etiqueta {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--acento);
+      opacity: 0.8;
+      margin-bottom: 0.4rem;
+    }
+
+    .estudios-dato .valor {
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    /* ── MATERIAS ── */
+    .materias-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .materias-bloque h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      color: var(--acento);
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table th {
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--acento);
+      border-bottom: 1px solid #ffffff15;
+    }
+
+    table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid #ffffff08;
+      opacity: 0.75;
+    }
+
+    .badge-nota {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: var(--acento);
+      color: var(--negro);
+      font-weight: 600;
+      font-size: 0.8rem;
+      border-radius: 2px;
+    }
+
+    .cursando-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .cursando-lista li {
+      padding: 0.7rem 1rem;
+      background: var(--gris2);
+      border-left: 3px solid var(--acento);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ── COMPAÑEROS ── */
+    .compañeros-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .compañero-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.2rem;
+      background: var(--gris);
+      border: 1px solid #ffffff0f;
+      border-radius: 4px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .compañero-card:hover {
+      border-color: var(--acento);
+      transform: translateY(-3px);
+    }
+
+    .compañero-card span {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .compañero-card a {
+      font-size: 0.8rem;
+      color: var(--acento);
+      text-decoration: none;
+      opacity: 0.8;
+      word-break: break-all;
+    }
+
+    .compañero-card a:hover { opacity: 1; text-decoration: underline; }
+
+    /* ── ASPIRACIONES ── */
+    #aspiraciones { background: var(--gris); max-width: 100%; padding: 6rem; }
+
+    .aspiraciones-inner { max-width: 1100px; margin: 0 auto; }
+
+    .aspiraciones-texto {
+      max-width: 680px;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      opacity: 0.75;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem;
+      border-top: 1px solid #ffffff10;
+      font-size: 0.8rem;
+      opacity: 0.4;
+      letter-spacing: 1px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1rem; }
+      .hero-inner { flex-direction: column; gap: 2rem; text-align: center; }
+      .hero-foto { width: 200px; height: 240px; }
+      section { padding: 4rem 1.5rem; }
+      .sobre-grid, .materias-grid { grid-template-columns: 1fr; }
+      #estudios, #aspiraciones { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav>
+    <div class="logo">EO</div>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#estudios">Estudios</a></li>
+      <li><a href="#materias">Materias</a></li>
+      <li><a href="#companeros">Compañeros</a></li>
+      <li><a href="#aspiraciones">Aspiraciones</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio">
+    <div class="hero-inner">
+      <figure class="hero-foto">
+        <!-- Reemplazá "foto.jpg" por tu foto real si la subís al repo -->
+        <img src="https://via.placeholder.com/280x340/1a1a1a/00c9a7?text=Foto" alt="Foto de Exequiel Olea"/>
+      </figure>
+      <div class="hero-texto">
+        <p class="section-label">Página personal</p>
+        <h1>Exequiel<br/><span>Olea</span></h1>
+        <p>Esta es mi página web personal. Estudiante de Tec. en Desarrollo y Calidad de Software en la UNSTA. Espero que te guste.</p>
+        <a href="#sobre-mi">Conocerme →</a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="divider"/>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <p class="section-label">Quién soy</p>
+    <h2 class="section-title">Sobre mí</h2>
+    <div class="sobre-grid">
+      <article class="sobre-card">
+        <h3>Mi historia</h3>
+        <p>Me llamo Exequiel, tengo 20 años. Estoy estudiando Tec. en Desarrollo y Calidad de Software, voy en 2do año en la Universidad UNSTA.</p>
+      </article>
+      <article class="sobre-card">
+        <h3>Mis intereses</h3>
+        <ul>
+          <li>Aprender cosas nuevas</li>
+          <li>Mejorar mis habilidades técnicas</li>
+          <li>Resolver problemas</li>
+          <li>Recibirme de desarrollador de software</li>
+        </ul>
+      </article>
+      <article class="sobre-card">
+        <h3>Mis hobbies</h3>
+        <ul>
+          <li>Dormir y comer 🍕</li>
+          <li>Salir a andar en bici</li>
+          <li>Tomar mates 🧉</li>
+          <li>Escuchar música</li>
+          <li>Pasar tiempo con mi familia</li>
+        </ul>
+      </article>
+      <article class="sobre-card">
+        <h3>En pocas palabras</h3>
+        <p>Soy una persona tranquila, disfruto la vida simple y tengo ganas de crecer profesionalmente para ayudar a mi familia.</p>
+      </article>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ESTUDIOS -->
+  <section id="estudios">
+    <div class="estudios-inner">
+      <p class="section-label">Formación académica</p>
+      <h2 class="section-title">Estudios</h2>
+      <div class="estudios-info">
+        <div class="estudios-dato">
+          <p class="etiqueta">Carrera</p>
+          <p class="valor">Tec. Universitario en Desarrollo y Calidad de Software</p>
+        </div>
+        <div class="estudios-dato">
+          <p class="etiqueta">Universidad</p>
+          <p class="valor">UNSTA – Facultad de Ingeniería</p>
+        </div>
+        <div class="estudios-dato">
+          <p class="etiqueta">Año en curso</p>
+          <p class="valor">2° Año</p>
+        </div>
+        <div class="estudios-dato">
+          <p class="etiqueta">Legajo</p>
+          <p class="valor">CIA7 0078</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- MATERIAS -->
+  <section id="materias">
+    <p class="section-label">Académico</p>
+    <h2 class="section-title">Materias</h2>
+    <div class="materias-grid">
+
+      <!-- Aprobadas -->
+      <article class="materias-bloque">
+        <h3>✔ Materias Aprobadas — 1er Año</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Materia</th>
+              <th>Nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Algoritmos y Paradigmas</td><td><span class="badge-nota">6</span></td></tr>
+            <tr><td>Álgebra I</td><td><span class="badge-nota">9</span></td></tr>
+            <tr><td>Inglés A1</td><td><span class="badge-nota">8</span></td></tr>
+            <tr><td>Formación Humanística I</td><td><span class="badge-nota">6</span></td></tr>
+            <tr><td>Desarrollo de Software</td><td><span class="badge-nota">5</span></td></tr>
+            <tr><td>Gestión de RRHH</td><td><span class="badge-nota">8.5</span></td></tr>
+            <tr><td>Bases de Datos</td><td><span class="badge-nota">4</span></td></tr>
+            <tr><td>Álgebra II</td><td><span class="badge-nota">8.5</span></td></tr>
+            <tr><td>Seminario Informático I</td><td><span class="badge-nota">9</span></td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- En curso -->
+      <article class="materias-bloque">
+        <h3>📚 Materias en Curso — 2do Año</h3>
+        <ul class="cursando-lista">
+          <li>Inglés A2</li>
+          <li>Formación Humanística II</li>
+          <li>Fund. del Control de Calidad</li>
+          <li>Seminario Informático II</li>
+          <li>Desarrollo Front End</li>
+          <li>Control de Calidad Avanzado</li>
+          <li>Seminario Informático III</li>
+          <li>Desarrollo Back End</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- COMPAÑEROS -->
+  <section id="companeros">
+    <p class="section-label">Mi cursada</p>
+    <h2 class="section-title">Compañeros</h2>
+    <div class="compañeros-grid">
+
+      <article class="compañero-card">
+        <span>Fabrizio M.</span>
+        <a href="https://www.instagram.com/fabrimontoya7?igsh=AXDTY2NSC2X1ZJBU" target="_blank">Instagram →</a>
+      </article>
+
+      <article class="compañero-card">
+        <span>Emilio Lonzalles</span>
+        <a href="https://www.instagram.com/emilio_lonzalles?igsh=BNNSCDD3AHNIYWS1" target="_blank">Instagram →</a>
+      </article>
+
+      <article class="compañero-card">
+        <span>Gerardo Acuña</span>
+        <a href="https://www.instagram.com/gerardo_acuna?igsh=NJJMCWPZCM5ONMDX" target="_blank">Instagram →</a>
+      </article>
+
+      <article class="compañero-card">
+        <span>Lautaro Martínez</span>
+        <a href="https://www.instagram.com/__laumartinez?igsh=ZXJqYmV4dWFiY3pv" target="_blank">Instagram →</a>
+      </article>
+
+      <article class="compañero-card">
+        <span>Bruno Bottone</span>
+        <a href="https://www.instagram.com/ph_brunitobottone?igsh=ZnN4eGh3c3Ayc2R5" target="_blank">Instagram →</a>
+      </article>
+
+      <article class="compañero-card">
+        <span>Thomas Josed</span>
+        <a href="https://www.instagram.com/thomasjosed_?igsh=Mjd3aDU2Y2pxY3Jq" target="_blank">Instagram →</a>
+      </article>
+
+      <article class="compañero-card">
+        <span>David Medina</span>
+        <a href="https://www.instagram.com/sdavidmedina?igsh=MWd3NDRpano3ajk1" target="_blank">Instagram →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- ASPIRACIONES -->
+  <section id="aspiraciones">
+    <div class="aspiraciones-inner">
+      <p class="section-label">Mi futuro</p>
+      <h2 class="section-title">Aspiraciones Profesionales</h2>
+      <p class="aspiraciones-texto">
+        Mis aspiraciones son recibirme de esta carrera, poder conseguir un trabajo estable, juntar dinero y poder salir del país, y ayudar a mi familia a tener un futuro mejor.
+        <br/><br/>
+        Espero que les haya gustado y muchas gracias por ver mi página sobre mi vida.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 · Exequiel Olea · UNSTA – Desarrollo de Front End</p>
+  </footer>
+
+</body>
+</html>
